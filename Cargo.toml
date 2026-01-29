@@ -1,0 +1,9 @@
+[package]
+name = "makepad-badger"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+makepad-widgets = { git = "https://github.com/makepad/makepad", branch = "dev" }
+dirs = "5.0"
+log = "0.4"
