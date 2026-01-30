@@ -7,3 +7,4 @@ edition = "2021"
 makepad-widgets = { git = "https://github.com/makepad/makepad", branch = "dev" }
 dirs = "5.0"
 log = "0.4"
+rfd = "0.15"

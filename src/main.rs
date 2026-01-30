@@ -726,6 +726,26 @@ impl BadgeMakerScreen {
         };
         let total_width = final_padding_h * 2.0 + text_width + spacing + logo_width;
 
+        // Prepare default filename and directory
+        let filename = format!("badge_{}.svg", text.to_lowercase().replace(' ', "_"));
+        let home_dir = dirs::home_dir().unwrap_or_else(|| std::path::PathBuf::from("."));
+        let downloads_dir = home_dir.join("Downloads");
+        
+        // Open save dialog
+        let file_path = rfd::FileDialog::new()
+            .set_directory(&downloads_dir)
+            .set_file_name(&filename)
+            .add_filter("SVG Image", &["svg"])
+            .save_file();
+        
+        let file_path = match file_path {
+            Some(path) => path,
+            None => {
+                println!("Export cancelled");
+                return;
+            }
+        };
+
         // Generate fill and gradient defs
         let (fill_def, defs) = if is_gradient {
             let grad_id = format!("grad_{}", self.selected_color.id_str());
@@ -769,16 +789,6 @@ impl BadgeMakerScreen {
             final_padding_h, total_height / 2.0 + font_size * 0.1, font_size, text_fill, text,
             logo_x, logo_y, logo_scale, triangles, text_path
         );
-
-        let filename = format!("badge_{}.svg", text.to_lowercase().replace(' ', "_"));
-        let home_dir = dirs::home_dir().unwrap_or_else(|| std::path::PathBuf::from("."));
-        let downloads_dir = home_dir.join("Downloads");
-        let target_dir = if downloads_dir.exists() || std::fs::create_dir_all(&downloads_dir).is_ok() {
-            downloads_dir
-        } else {
-            home_dir
-        };
-        let file_path = target_dir.join(&filename);
 
         match std::fs::write(&file_path, svg) {
             Ok(_) => println!("Badge exported to: {}", file_path.display()),
