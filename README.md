@@ -1,6 +1,6 @@
 # Makepad Badger
 
-Create custom "Powered by Makepad" badges for your GitHub projects.
+A desktop app for creating custom "Powered by Makepad" badges to showcase your Makepad-powered projects on GitHub.
 
 ![Powered by Makepad](resources/badge_powered_by.svg)
 

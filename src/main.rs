@@ -473,10 +473,17 @@ live_design! {
                             instance pressed: 0.0
                             fn pixel(self) -> vec4 {
                                 let sdf = Sdf2d::viewport(self.pos * self.rect_size);
-                                sdf.box(0., 0., self.rect_size.x, self.rect_size.y, 6.0);
+                                let w = self.rect_size.x;
+                                let h = self.rect_size.y;
+                                let r = h * 0.5;
                                 let base = vec4(0.23, 0.51, 0.96, 1.0);
                                 let hover_color = mix(base, vec4(0.28, 0.56, 0.98, 1.0), self.hover);
                                 let final_color = mix(hover_color, vec4(0.18, 0.43, 0.80, 1.0), self.pressed);
+                                sdf.circle(r, r, r);
+                                sdf.fill(final_color);
+                                sdf.rect(r, 0.0, w - h, h);
+                                sdf.fill(final_color);
+                                sdf.circle(w - r, r, r);
                                 sdf.fill(final_color);
                                 return sdf.result;
                             }
@@ -749,7 +756,7 @@ impl BadgeMakerScreen {
         let svg = format!(
             "<svg width=\"{:.0}\" height=\"{:.0}\" xmlns=\"http://www.w3.org/2000/svg\">\n\
             {}\n\
-            <rect width=\"100%\" height=\"100%\" rx=\"{:.1}\" {}/>\n\
+            <rect width=\"100%\" height=\"100%\" rx=\"{:.1}\" ry=\"{:.1}\" {}/>\n\
             <text x=\"{:.1}\" y=\"{:.1}\" font-family=\"Arial, sans-serif\" font-size=\"{:.1}px\" font-weight=\"600\" fill=\"{}\" dominant-baseline=\"middle\">{}</text>\n\
             <g transform=\"translate({:.1}, {:.1}) scale({})\">\n\
               <g transform=\"matrix(0.980383,0,0,1,0,0)\"><g transform=\"matrix(1.02001,0,0,1,-55.1949,-304.466)\"><g transform=\"matrix(1,0,0,1,54.1122,304.466)\">\n\
@@ -758,7 +765,7 @@ impl BadgeMakerScreen {
               </g></g></g>\n\
             </g>\n\
             </svg>",
-            total_width, total_height, defs, border_radius, fill_def,
+            total_width, total_height, defs, border_radius, border_radius, fill_def,
             final_padding_h, total_height / 2.0 + font_size * 0.1, font_size, text_fill, text,
             logo_x, logo_y, logo_scale, triangles, text_path
         );
